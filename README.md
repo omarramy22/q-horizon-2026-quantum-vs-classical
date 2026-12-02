@@ -25,8 +25,3 @@ All seeds are fixed (CV splits `random_state=0`, controls seeded), so results re
 - **Classical models**: logistic regression, linear SVM, RBF-SVM, random forest, MLP.
 - **Fairness**: same repeated stratified 5-fold splits; preprocessing (scaler, PCA) fit on the train rows only; same n features for every model; **12 hyper-parameter configs per model**, chosen by inner 3-fold CV; Nadeau–Bengio corrected resampled t-test with Holm correction within each table. (Known simplification: PCA is fit on the outer-train rows, not re-fit inside each inner fold; it affects all models equally.)
 - **Diagnostics** (computed on training data only, before looking at test data): off-diagonal kernel variance (concentration), geometric difference g(K_C‖K_Q) (Huang et al. 2021, App. F, eq. F19; λ fixed at 1e-2, the paper's training-error bound is not implemented), kernel-target alignment. Spearman correlation with the quantum-minus-best-classical accuracy gap.
-
-## Credits and AI use
-Ideas/definitions: Havlíček et al. 2019; Huang et al. 2021 (arXiv:2011.01938); Thanasilp et al. 2024 (arXiv:2208.11060); Bowles, Ahmed & Schuld 2024 (arXiv:2403.07059); Schuld, Sweke & Meyer 2021 (arXiv:2008.08605); Nadeau & Bengio 2003. All code here was written for this project; no third-party code was copied (scikit-learn, NumPy, Qiskit used as libraries).
-Team: Omar Khalil, Abdelrahman Elhelw, Yahia Elhodeiby, Nour Emam.
-AI use: an AI language-model assistant was used to help plan the study, draft the simulator, experiment code, tests and README, and to help draft the report; the team reviewed and ran the code and checked the results.
